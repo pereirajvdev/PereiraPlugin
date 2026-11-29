@@ -1,0 +1,124 @@
+# ==========================================================
+#  PereiraPlugin - Configuração
+#  Use códigos de cor tradicionais com "&" (ex.: &a, &c, &l).
+#  Placeholders usam chaves, como {player}. {prefixo} é
+#  substituído por mensagens.prefixo em qualquer texto.
+# ==========================================================
+
+# ----------------------------------------------------------
+#  GERAL
+# ----------------------------------------------------------
+geral:
+  # Permissão concedida pelo comando /adm (não é o /op do vanilla).
+  permissao-administrativa: "pereiraplugin.admin"
+
+# ----------------------------------------------------------
+#  MENSAGENS
+# ----------------------------------------------------------
+mensagens:
+  prefixo: "&8[&bPereira&8] &r"
+  sem-permissao: "{prefixo}&cVocê não tem permissão para usar este comando."
+  apenas-jogadores: "&cApenas jogadores podem usar este comando."
+  erro-interno: "{prefixo}&cOcorreu um erro ao executar o comando. Veja o console."
+  jogador-nao-encontrado: "{prefixo}&cJogador &e{jogador} &cnão encontrado."
+
+  gamemode-criativo: "{prefixo}&aModo de jogo alterado para &eCriativo&a."
+  gamemode-sobrevivencia: "{prefixo}&aModo de jogo alterado para &eSobrevivência&a."
+
+  adm-concedido: "{prefixo}&aPermissão administrativa concedida a você."
+  adm-ja-possui: "{prefixo}&eVocê já possui a permissão administrativa. Use &6/adm remover &epara retirá-la."
+  adm-removido: "{prefixo}&aSua permissão administrativa foi removida."
+  adm-nao-possui: "{prefixo}&eVocê não recebeu a permissão administrativa pelo /adm."
+
+  efeitos-aplicados: "{prefixo}&aEfeitos aplicados &7({quantidade})&a."
+  efeitos-removidos: "{prefixo}&aEfeitos removidos &7({quantidade})&a."
+
+  spawn-teletransportado: "{prefixo}&aTeleportado para o spawn."
+  spawn-nao-configurado: "{prefixo}&cO spawn ainda não foi configurado. Use &e/setworldspawn&c."
+  spawn-mundo-inexistente: "{prefixo}&cO mundo do spawn (&e{mundo}&c) não existe ou não está carregado."
+  spawn-invalido: "{prefixo}&cA localização salva do spawn é inválida. Defina novamente com &e/setworldspawn&c."
+  spawn-falha-teleporte: "{prefixo}&cNão foi possível teleportar para o spawn."
+  spawn-definido: "{prefixo}&aSpawn do plugin salvo em &e{mundo} &7({x}, {y}, {z})&a."
+
+  heal-sucesso: "{prefixo}&aVida e fome recuperadas."
+  fly-ativado: "{prefixo}&aVoo &eativado&a."
+  fly-desativado: "{prefixo}&aVoo &cdesativado&a."
+
+  pinfo:
+    - "&8&m                    &r &bInfo de {jogador} &8&m                    "
+    - "&7Nome: &f{jogador}"
+    - "&7UUID: &f{uuid}"
+    - "&7Ping: &f{ping}ms"
+    - "&7Modo de jogo: &f{modo}"
+    - "&7Localização: &f{mundo} &7({x}, {y}, {z})"
+    - "&7CPS atual: &f{cps}"
+
+# ----------------------------------------------------------
+#  BOAS-VINDAS
+# ----------------------------------------------------------
+boas-vindas:
+  ativado: true
+  # Mensagens enviadas ao jogador que entrou. Variáveis: {player} ou {jogador}.
+  mensagem-jogador:
+    - "&8&m                                        "
+    - "&aBem-vindo ao servidor, &e{player}&a!"
+    - "&7Servidor de testes - divirta-se."
+    - "&8&m                                        "
+  # Se ativada, substitui a mensagem padrão de entrada do Minecraft.
+  mensagem-global:
+    ativada: true
+    texto: "&8[&a+&8] &e{player} &7entrou no servidor."
+
+# ----------------------------------------------------------
+#  CPS (somente monitoramento, sem punições)
+# ----------------------------------------------------------
+cps:
+  ativado: true
+  # O alerta é disparado quando o CPS for MAIOR que este valor.
+  limite: 20
+  # Intervalo mínimo entre alertas do mesmo jogador (anti-spam).
+  intervalo-alertas-segundos: 5
+  # false = alerta no chat para todos; true = só para quem tem pereiraplugin.cps.alerta
+  alerta-somente-permissao: false
+  # Variáveis: {player}, {jogador}, {cps}, {limite}
+  mensagem-alerta: "{prefixo}&c{player} &7ultrapassou o limite de CPS: &e{cps} &7(limite: &e{limite}&7)"
+
+# ----------------------------------------------------------
+#  EFEITOS
+# ----------------------------------------------------------
+efeitos:
+  # Aplica os efeitos automaticamente quando o jogador entra.
+  aplicar-ao-entrar: true
+  # Reaplica os efeitos quando o jogador renasce (a morte remove os efeitos).
+  reaplicar-ao-renascer: true
+  # Chave = id do efeito no Minecraft (regeneration, night_vision, resistance, speed...).
+  # amplificador: 0 = nível I | 99 = nível C
+  # duracao: em segundos; use -1 para duração infinita.
+  lista:
+    regeneration:
+      amplificador: 99
+      duracao: -1
+      particulas: true
+      icone: true
+      ambiente: false
+    night_vision:
+      amplificador: 0
+      duracao: -1
+      particulas: true
+      icone: true
+      ambiente: false
+    resistance:
+      amplificador: 99
+      duracao: -1
+      particulas: true
+      icone: true
+      ambiente: false
+
+# ----------------------------------------------------------
+#  SPAWN
+# ----------------------------------------------------------
+# A localização é salva em plugins/PereiraPlugin/spawn.yml sempre que
+# /setworldspawn for executado (jogador ou console).
+spawn:
+  # Teleporta o jogador ao spawn configurado sempre que ele entrar.
+  teleportar-ao-entrar: false

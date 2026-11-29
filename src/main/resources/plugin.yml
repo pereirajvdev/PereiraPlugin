@@ -1,0 +1,84 @@
+name: PereiraPlugin
+version: '${project.version}'
+main: com.pereira.pereiraplugin.PereiraPlugin
+api-version: '1.21'
+description: Plugin para servidor Minecraft de testes.
+author: Pereira
+
+commands:
+  creativo:
+    description: Define seu modo de jogo como CREATIVE.
+    usage: /creativo
+  adm:
+    description: Concede a você a permissão administrativa do plugin.
+    usage: /adm [remover]
+  efeitos:
+    description: Aplica os efeitos configurados em você.
+    usage: /efeitos
+  limpa:
+    description: Remove todos os seus efeitos ativos.
+    usage: /limpa
+  spawn:
+    description: Teleporta para o spawn configurado.
+    usage: /spawn
+  gms:
+    description: Define seu modo de jogo como SURVIVAL.
+    usage: /gms
+  gmc:
+    description: Define seu modo de jogo como CREATIVE.
+    usage: /gmc
+  heal:
+    description: Recupera sua vida e fome.
+    usage: /heal
+  fly:
+    description: Alterna sua permissão de voo.
+    usage: /fly
+  pinfo:
+    description: Exibe informações de um jogador.
+    usage: /pinfo [jogador]
+
+permissions:
+  pereiraplugin.admin:
+    description: Acesso a todas as funcionalidades do PereiraPlugin.
+    default: op
+    children:
+      pereiraplugin.creativo: true
+      pereiraplugin.adm: true
+      pereiraplugin.efeitos: true
+      pereiraplugin.limpa: true
+      pereiraplugin.spawn: true
+      pereiraplugin.gamemode: true
+      pereiraplugin.heal: true
+      pereiraplugin.fly: true
+      pereiraplugin.pinfo: true
+      pereiraplugin.cps.alerta: true
+  pereiraplugin.creativo:
+    description: Permite usar /creativo.
+    default: op
+  pereiraplugin.adm:
+    description: Permite usar /adm.
+    default: op
+  pereiraplugin.efeitos:
+    description: Permite usar /efeitos.
+    default: op
+  pereiraplugin.limpa:
+    description: Permite usar /limpa.
+    default: op
+  pereiraplugin.spawn:
+    description: Permite usar /spawn.
+    default: true
+  pereiraplugin.gamemode:
+    description: Permite usar /gms e /gmc.
+    default: op
+  pereiraplugin.heal:
+    description: Permite usar /heal.
+    default: op
+  pereiraplugin.fly:
+    description: Permite usar /fly.
+    default: op
+  pereiraplugin.pinfo:
+    description: Permite usar /pinfo.
+    default: op
+  pereiraplugin.cps.alerta:
+    description: Recebe os alertas de CPS quando cps.alerta-somente-permissao estiver ativo.
+    default: op
