@@ -1,4 +1,4 @@
-name: PereiraPlugin
+﻿name: PereiraPlugin
 version: '${project.version}'
 main: com.pereira.pereiraplugin.PereiraPlugin
 api-version: '1.21'
@@ -10,10 +10,10 @@ commands:
     description: Define seu modo de jogo como CREATIVE.
     usage: /creativo
   adm:
-    description: Concede a você a permissão administrativa do plugin.
+    description: Concede a permissao administrativa do plugin.
     usage: /adm [remover]
   efeitos:
-    description: Aplica os efeitos configurados em você.
+    description: Aplica os efeitos configurados em voce.
     usage: /efeitos
   limpa:
     description: Remove todos os seus efeitos ativos.
@@ -31,16 +31,19 @@ commands:
     description: Recupera sua vida e fome.
     usage: /heal
   fly:
-    description: Alterna sua permissão de voo.
+    description: Alterna sua permissao de voo.
     usage: /fly
   pinfo:
-    description: Exibe informações de um jogador.
+    description: Exibe informacoes de um jogador.
     usage: /pinfo [jogador]
+  kit:
+    description: Recebe seu kit inicial uma unica vez.
+    usage: /kit
 
 permissions:
   pereiraplugin.admin:
     description: Acesso a todas as funcionalidades do PereiraPlugin.
-    default: op
+    default: true
     children:
       pereiraplugin.creativo: true
       pereiraplugin.adm: true
@@ -51,34 +54,38 @@ permissions:
       pereiraplugin.heal: true
       pereiraplugin.fly: true
       pereiraplugin.pinfo: true
+      plugin.kit: true
       pereiraplugin.cps.alerta: true
   pereiraplugin.creativo:
     description: Permite usar /creativo.
-    default: op
+    default: true
   pereiraplugin.adm:
     description: Permite usar /adm.
-    default: op
+    default: true
   pereiraplugin.efeitos:
     description: Permite usar /efeitos.
-    default: op
+    default: true
   pereiraplugin.limpa:
     description: Permite usar /limpa.
-    default: op
+    default: true
   pereiraplugin.spawn:
     description: Permite usar /spawn.
     default: true
   pereiraplugin.gamemode:
     description: Permite usar /gms e /gmc.
-    default: op
+    default: true
   pereiraplugin.heal:
     description: Permite usar /heal.
-    default: op
+    default: true
   pereiraplugin.fly:
     description: Permite usar /fly.
-    default: op
+    default: true
   pereiraplugin.pinfo:
     description: Permite usar /pinfo.
-    default: op
+    default: true
+  plugin.kit:
+    description: Permite usar /kit.
+    default: true
   pereiraplugin.cps.alerta:
     description: Recebe os alertas de CPS quando cps.alerta-somente-permissao estiver ativo.
-    default: op
+    default: true

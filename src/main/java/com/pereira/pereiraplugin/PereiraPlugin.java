@@ -5,6 +5,7 @@ import com.pereira.pereiraplugin.command.EfeitosCommand;
 import com.pereira.pereiraplugin.command.FlyCommand;
 import com.pereira.pereiraplugin.command.GameModeCommand;
 import com.pereira.pereiraplugin.command.HealCommand;
+import com.pereira.pereiraplugin.command.KitCommand;
 import com.pereira.pereiraplugin.command.LimpaCommand;
 import com.pereira.pereiraplugin.command.PinfoCommand;
 import com.pereira.pereiraplugin.command.SpawnCommand;
@@ -19,6 +20,7 @@ import com.pereira.pereiraplugin.manager.AdminManager;
 import com.pereira.pereiraplugin.manager.CpsManager;
 import com.pereira.pereiraplugin.manager.EffectManager;
 import com.pereira.pereiraplugin.manager.MessageManager;
+import com.pereira.pereiraplugin.manager.KitManager;
 import com.pereira.pereiraplugin.manager.SpawnManager;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -39,6 +41,7 @@ public final class PereiraPlugin extends JavaPlugin {
     private SpawnManager spawnManager;
     private AdminManager adminManager;
     private CpsManager cpsManager;
+    private KitManager kitManager;
 
     @Override
     public void onEnable() {
@@ -52,6 +55,8 @@ public final class PereiraPlugin extends JavaPlugin {
         adminManager = new AdminManager(this);
         adminManager.load();
         cpsManager = new CpsManager(this);
+        kitManager = new KitManager(this);
+        kitManager.load();
 
         registerListeners();
         registerCommands();
@@ -95,6 +100,7 @@ public final class PereiraPlugin extends JavaPlugin {
         registerCommand("heal", new HealCommand(this));
         registerCommand("fly", new FlyCommand(this));
         registerCommand("pinfo", new PinfoCommand(this));
+        registerCommand("kit", new KitCommand(this));
     }
 
     private void register(Listener listener) {
@@ -128,5 +134,9 @@ public final class PereiraPlugin extends JavaPlugin {
 
     public CpsManager getCpsManager() {
         return cpsManager;
+    }
+
+    public KitManager getKitManager() {
+        return kitManager;
     }
 }

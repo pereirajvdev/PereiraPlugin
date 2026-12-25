@@ -41,6 +41,12 @@ mensagens:
   spawn-definido: "{prefixo}&aSpawn do plugin salvo em &e{mundo} &7({x}, {y}, {z})&a."
 
   heal-sucesso: "{prefixo}&aVida e fome recuperadas."
+  kit-entregue: "{prefixo}&aKit inicial entregue."
+  kit-entregue-pendente: "{prefixo}&aKit inicial entregue. &eSeu inventário estava cheio; os itens restantes estão guardados. Use /kit com espaço livre para recebê-los."
+  kit-ja-recebido: "{prefixo}&eVocê já recebeu seu kit inicial."
+  kit-pendentes-entregues: "{prefixo}&aItens pendentes do kit entregues."
+  kit-pendentes-restantes: "{prefixo}&eAinda há itens pendentes. Libere espaço e use /kit novamente."
+  kit-falha-salvamento: "{prefixo}&cNão foi possível salvar o estado do kit. Contate um administrador."
   fly-ativado: "{prefixo}&aVoo &eativado&a."
   fly-desativado: "{prefixo}&aVoo &cdesativado&a."
 
