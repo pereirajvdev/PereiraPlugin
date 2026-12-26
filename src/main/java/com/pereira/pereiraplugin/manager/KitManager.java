@@ -43,30 +43,20 @@ public final class KitManager {
         }
     }
 
-    /** Gives the kit once, or retries only previously stored overflow. */
+    /** Gives a fresh kit on every use and retries any previously stored overflow. */
     public Result give(Player player, List<ItemStack> kit) {
         UUID id = player.getUniqueId();
         String key = id.toString();
-        if (claimed.contains(id)) {
-            List<ItemStack> pending = readPending(key);
-            if (pending.isEmpty()) return Result.ALREADY_CLAIMED;
-            List<ItemStack> overflow = add(player, pending);
-            setPending(key, overflow);
-            return save() ? (overflow.isEmpty() ? Result.PENDING_DELIVERED : Result.PENDING_REMAINS)
-                    : Result.SAVE_FAILED;
-        }
-
-        claimed.add(id);
+        List<ItemStack> toDeliver = readPending(key);
+        toDeliver.addAll(kit);
         // Persist a recoverable copy before touching inventory. If persistence fails,
         // the player receives nothing and can safely retry the command.
-        setPending(key, kit);
+        setPending(key, toDeliver);
         if (!save()) {
-            claimed.remove(id);
-            setPending(key, List.of());
             return Result.SAVE_FAILED;
         }
 
-        List<ItemStack> overflow = add(player, kit);
+        List<ItemStack> overflow = add(player, toDeliver);
         setPending(key, overflow);
         return save() ? (overflow.isEmpty() ? Result.DELIVERED : Result.DELIVERED_WITH_PENDING)
                 : Result.SAVE_FAILED;
