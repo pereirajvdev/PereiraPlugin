@@ -13,7 +13,7 @@ import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.potion.PotionType;
 import org.bukkit.entity.Player;
 
-/** /kit delivers the one-time starter kit. */
+/** Monta e entrega o kit com posições definidas no inventário. */
 public final class KitCommand extends PlayerCommand {
 
     public KitCommand(PereiraPlugin plugin) {
@@ -39,17 +39,28 @@ public final class KitCommand extends PlayerCommand {
                 Material.NETHERITE_LEGGINGS, Material.NETHERITE_BOOTS};
         Material[] diamond = {Material.DIAMOND_HELMET, Material.DIAMOND_CHESTPLATE,
                 Material.DIAMOND_LEGGINGS, Material.DIAMOND_BOOTS};
-        for (int remaining : new int[] {100, 70, 30, 5}) {
-            addArmorSet(items, netherite, remaining);
-        }
-        for (int remaining : new int[] {100, 70, 30, 5}) {
-            addArmorSet(items, diamond, remaining);
-        }
-        items.add(createSword(false));
-        items.add(createSword(true));
-        items.add(new ItemStack(Material.TOTEM_OF_UNDYING));
-        items.add(createCrossbow());
+        addArmorSet(items, netherite, 5);
         items.add(createSlowFallingArrows());
+        addArmorSet(items, diamond, 5);
+
+        addArmorSet(items, netherite, 30);
+        items.add(createSplashPotion(PotionType.STRONG_STRENGTH));
+        addArmorSet(items, diamond, 30);
+
+        addArmorSet(items, netherite, 70);
+        items.add(createSplashPotion(PotionType.STRONG_SWIFTNESS));
+        addArmorSet(items, diamond, 70);
+
+        items.add(createCrossbow());
+        items.add(new ItemStack(Material.ENCHANTED_GOLDEN_APPLE, 64));
+        items.add(new ItemStack(Material.AIR)); // Mantém vazia a terceira posição da última linha.
+        items.add(createSword(true));
+        items.add(createSword(false));
+        addArmorSet(items, diamond, 100);
+
+        // Equipamento fora das 36 posições do inventário: netherite 100% e totem.
+        addArmorSet(items, netherite, 100);
+        items.add(new ItemStack(Material.TOTEM_OF_UNDYING));
         return items;
     }
 
@@ -74,7 +85,7 @@ public final class KitCommand extends PlayerCommand {
         ItemStack sword = new ItemStack(Material.NETHERITE_SWORD);
         ItemMeta meta = sword.getItemMeta();
         meta.addEnchant(Enchantment.SHARPNESS, 6, true);
-        if (knockback) meta.addEnchant(Enchantment.KNOCKBACK, 2, true);
+        if (knockback) meta.addEnchant(Enchantment.KNOCKBACK, 6, true);
         sword.setItemMeta(meta);
         return sword;
     }
@@ -96,5 +107,13 @@ public final class KitCommand extends PlayerCommand {
         meta.setBasePotionType(PotionType.SLOW_FALLING);
         arrows.setItemMeta(meta);
         return arrows;
+    }
+
+    private ItemStack createSplashPotion(PotionType type) {
+        ItemStack potion = new ItemStack(Material.SPLASH_POTION);
+        PotionMeta meta = (PotionMeta) potion.getItemMeta();
+        meta.setBasePotionType(type);
+        potion.setItemMeta(meta);
+        return potion;
     }
 }

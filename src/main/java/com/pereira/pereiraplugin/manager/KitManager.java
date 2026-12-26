@@ -9,6 +9,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Level;
+import org.bukkit.Material;
+import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -64,17 +67,62 @@ public final class KitManager {
 
     private List<ItemStack> add(Player player, List<ItemStack> items) {
         List<ItemStack> overflow = new ArrayList<>();
-        for (ItemStack item : items) {
+        PlayerInventory inventory = player.getInventory();
+        for (int index = 0; index < items.size(); index++) {
+            ItemStack item = items.get(index);
             if (item == null || item.getAmount() <= 0) continue;
-            if (item.getType() == org.bukkit.Material.TOTEM_OF_UNDYING
-                    && player.getInventory().getItemInOffHand().getType() == org.bukkit.Material.AIR) {
-                player.getInventory().setItemInOffHand(item.clone());
+            if (item.getType() == Material.AIR) continue;
+            if (isFullNetheriteArmor(item)) {
+                ItemStack replaced = getArmorSlot(inventory, item.getType());
+                if (replaced != null && replaced.getType() != Material.AIR) {
+                    overflow.addAll(inventory.addItem(replaced).values());
+                }
+                setArmorSlot(inventory, item);
                 continue;
             }
-            var leftovers = player.getInventory().addItem(item.clone());
+            if (item.getType() == Material.TOTEM_OF_UNDYING
+                    && inventory.getItemInOffHand().getType() == Material.AIR) {
+                inventory.setItemInOffHand(item.clone());
+                continue;
+            }
+            if (index < inventory.getStorageContents().length
+                    && inventory.getItem(index) == null) {
+                inventory.setItem(index, item.clone());
+                continue;
+            }
+            var leftovers = inventory.addItem(item.clone());
             overflow.addAll(leftovers.values());
         }
         return overflow;
+    }
+
+    private boolean isFullNetheriteArmor(ItemStack item) {
+        if (!item.getType().name().startsWith("NETHERITE_") || item.getItemMeta() == null
+                || !(item.getItemMeta() instanceof Damageable damageable) || damageable.getDamage() != 0) {
+            return false;
+        }
+        return item.getType() == Material.NETHERITE_HELMET || item.getType() == Material.NETHERITE_CHESTPLATE
+                || item.getType() == Material.NETHERITE_LEGGINGS || item.getType() == Material.NETHERITE_BOOTS;
+    }
+
+    private ItemStack getArmorSlot(PlayerInventory inventory, Material type) {
+        return switch (type) {
+            case NETHERITE_HELMET -> inventory.getHelmet();
+            case NETHERITE_CHESTPLATE -> inventory.getChestplate();
+            case NETHERITE_LEGGINGS -> inventory.getLeggings();
+            case NETHERITE_BOOTS -> inventory.getBoots();
+            default -> null;
+        };
+    }
+
+    private void setArmorSlot(PlayerInventory inventory, ItemStack item) {
+        switch (item.getType()) {
+            case NETHERITE_HELMET -> inventory.setHelmet(item.clone());
+            case NETHERITE_CHESTPLATE -> inventory.setChestplate(item.clone());
+            case NETHERITE_LEGGINGS -> inventory.setLeggings(item.clone());
+            case NETHERITE_BOOTS -> inventory.setBoots(item.clone());
+            default -> { }
+        }
     }
 
     private List<ItemStack> readPending(String key) {
