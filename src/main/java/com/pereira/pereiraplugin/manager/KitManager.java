@@ -76,6 +76,11 @@ public final class KitManager {
         List<ItemStack> overflow = new ArrayList<>();
         for (ItemStack item : items) {
             if (item == null || item.getAmount() <= 0) continue;
+            if (item.getType() == org.bukkit.Material.TOTEM_OF_UNDYING
+                    && player.getInventory().getItemInOffHand().getType() == org.bukkit.Material.AIR) {
+                player.getInventory().setItemInOffHand(item.clone());
+                continue;
+            }
             var leftovers = player.getInventory().addItem(item.clone());
             overflow.addAll(leftovers.values());
         }
