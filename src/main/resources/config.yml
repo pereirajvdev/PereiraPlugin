@@ -34,6 +34,8 @@ mensagens:
   efeitos-removidos: "{prefixo}&aEfeitos removidos &7({quantidade})&a."
 
   spawn-teletransportado: "{prefixo}&aTeleportado para o spawn."
+  spawn-uso: "{prefixo}&eUse /spawn para teleportar ou /spawn set para definir o spawn."
+  spawn-set-falha: "{prefixo}&cNão foi possível salvar o spawn."
   spawn-nao-configurado: "{prefixo}&cO spawn ainda não foi configurado. Use &e/setworldspawn&c."
   spawn-mundo-inexistente: "{prefixo}&cO mundo do spawn (&e{mundo}&c) não existe ou não está carregado."
   spawn-invalido: "{prefixo}&cA localização salva do spawn é inválida. Defina novamente com &e/setworldspawn&c."

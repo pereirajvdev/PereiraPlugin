@@ -19,8 +19,8 @@ commands:
     description: Remove todos os seus efeitos ativos.
     usage: /limpa
   spawn:
-    description: Teleporta para o spawn configurado.
-    usage: /spawn
+    description: Teleporta para o spawn ou define com /spawn set.
+    usage: /spawn [set]
   gms:
     description: Define seu modo de jogo como SURVIVAL.
     usage: /gms
@@ -71,6 +71,9 @@ permissions:
   pereiraplugin.spawn:
     description: Permite usar /spawn.
     default: true
+  pereiraplugin.spawn.set:
+    description: Permite definir o spawn com /spawn set.
+    default: op
   pereiraplugin.gamemode:
     description: Permite usar /gms e /gmc.
     default: true
