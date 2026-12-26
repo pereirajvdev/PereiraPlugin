@@ -39,6 +39,9 @@ commands:
   kit:
     description: Recebe seu kit inicial uma unica vez.
     usage: /kit
+  clearinv:
+    description: Limpa seu inventario, armadura e mao secundaria.
+    usage: /clearinv
 
 permissions:
   pereiraplugin.admin:
@@ -55,6 +58,7 @@ permissions:
       pereiraplugin.fly: true
       pereiraplugin.pinfo: true
       plugin.kit: true
+      pereiraplugin.clearinv: true
       pereiraplugin.cps.alerta: true
   pereiraplugin.creativo:
     description: Permite usar /creativo.
@@ -88,6 +92,9 @@ permissions:
     default: true
   plugin.kit:
     description: Permite usar /kit.
+    default: true
+  pereiraplugin.clearinv:
+    description: Permite usar /clearinv.
     default: true
   pereiraplugin.cps.alerta:
     description: Recebe os alertas de CPS quando cps.alerta-somente-permissao estiver ativo.

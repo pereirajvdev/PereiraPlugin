@@ -1,6 +1,7 @@
 package com.pereira.pereiraplugin;
 
 import com.pereira.pereiraplugin.command.AdmCommand;
+import com.pereira.pereiraplugin.command.ClearInvCommand;
 import com.pereira.pereiraplugin.command.EfeitosCommand;
 import com.pereira.pereiraplugin.command.FlyCommand;
 import com.pereira.pereiraplugin.command.GameModeCommand;
@@ -101,6 +102,7 @@ public final class PereiraPlugin extends JavaPlugin {
         registerCommand("fly", new FlyCommand(this));
         registerCommand("pinfo", new PinfoCommand(this));
         registerCommand("kit", new KitCommand(this));
+        registerCommand("clearinv", new ClearInvCommand(this));
     }
 
     private void register(Listener listener) {

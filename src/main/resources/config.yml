@@ -32,6 +32,7 @@ mensagens:
 
   efeitos-aplicados: "{prefixo}&aEfeitos aplicados &7({quantidade})&a."
   efeitos-removidos: "{prefixo}&aEfeitos removidos &7({quantidade})&a."
+  inventario-limpo: "{prefixo}&aSeu inventário foi limpo."
 
   spawn-teletransportado: "{prefixo}&aTeleportado para o spawn."
   spawn-uso: "{prefixo}&eUse /spawn para teleportar ou /spawn set para definir o spawn."
